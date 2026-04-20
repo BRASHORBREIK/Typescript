@@ -1,0 +1,29 @@
+h2 {
+  text-align: center;
+  color: #6f42c1;
+}
+
+.campo {
+  margin-bottom: 15px;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.acciones {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  background: #6f42c1;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+}

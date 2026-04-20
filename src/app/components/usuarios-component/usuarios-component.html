@@ -1,0 +1,40 @@
+<h1>Usuarios</h1>
+
+<button (click)="abrirModalCrear()">Crear usuario</button>
+
+<div *ngIf="estado$ | async as estado">
+
+  <p *ngIf="estado.loading">Cargando...</p>
+  <p *ngIf="estado.error">{{ estado.error }}</p>
+
+  <div *ngFor="let usuario of estado.data" class="card">
+    <p><strong>{{ usuario.nombre }}</strong></p>
+    <p>{{ usuario.correo }}</p>
+    <p>{{ usuario.rol }}</p>
+
+    <button (click)="abrirModalEditar(usuario)">Editar</button>
+    <button (click)="eliminarUsuario(usuario)">Eliminar</button>
+  </div>
+
+</div>
+
+<!-- MODAL CREAR -->
+<div *ngIf="modalCrearAbierto" class="overlay" (click)="cerrarModalCrear()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <app-usuario-crear
+      (usuarioCreado)="onUsuarioCreado()"
+      (cancelar)="cerrarModalCrear()">
+    </app-usuario-crear>
+  </div>
+</div>
+
+<!-- MODAL EDITAR -->
+<div *ngIf="modalEditarAbierto" class="overlay" (click)="cerrarModalEditar()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <app-usuario-editar
+      [usuario]="usuarioSeleccionado"
+      (usuarioEditado)="onUsuarioEditado()"
+      (cancelar)="cerrarModalEditar()">
+    </app-usuario-editar>
+  </div>
+</div>

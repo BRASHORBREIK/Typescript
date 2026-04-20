@@ -1,0 +1,16 @@
+<h2>Editar horario</h2>
+
+<form (ngSubmit)="guardar()">
+
+  <input type="date" [(ngModel)]="form.fecha" name="fecha">
+  <input type="time" [(ngModel)]="form.hora" name="hora">
+
+  <select [(ngModel)]="form.disponible" name="disponible">
+    <option [ngValue]="true">Disponible</option>
+    <option [ngValue]="false">Ocupado</option>
+  </select>
+
+  <button type="submit">Guardar</button>
+  <button type="button" (click)="cerrar()">Cancelar</button>
+
+</form>

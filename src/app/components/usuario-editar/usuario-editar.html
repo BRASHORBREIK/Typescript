@@ -1,0 +1,31 @@
+<h2>Editar usuario</h2>
+
+<form (ngSubmit)="guardarCambios()">
+  <div class="campo">
+    <label>Nombre</label>
+    <input [(ngModel)]="usuarioEditando.nombre" name="nombre" />
+  </div>
+
+  <div class="campo">
+    <label>Correo</label>
+    <input [(ngModel)]="usuarioEditando.correo" name="correo" />
+  </div>
+
+  <div class="campo">
+    <label>Contraseña</label>
+    <input [(ngModel)]="usuarioEditando.contrasena" name="contrasena" />
+  </div>
+
+  <div class="campo">
+    <label>Rol</label>
+    <select [(ngModel)]="usuarioEditando.rol" name="rol">
+      <option [ngValue]="'ADMIN'">ADMIN</option>
+      <option [ngValue]="'CLIENTE'">CLIENTE</option>
+    </select>
+  </div>
+
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <button type="button" (click)="cerrar()">Cancelar</button>
+  </div>
+</form>

@@ -1,0 +1,38 @@
+<h2>Crear profesional</h2>
+
+<form (ngSubmit)="guardarProfesional()">
+
+  <div class="campo">
+    <label>Nombre</label>
+    <input [(ngModel)]="profesionalNuevo.nombre" name="nombre">
+  </div>
+
+  <div class="campo">
+    <label>Especialidad</label>
+    <input [(ngModel)]="profesionalNuevo.especialidad" name="especialidad">
+  </div>
+
+  <div class="campo">
+    <label>Correo</label>
+    <input [(ngModel)]="profesionalNuevo.correo" name="correo">
+  </div>
+
+  <div class="campo">
+    <label>Teléfono</label>
+    <input [(ngModel)]="profesionalNuevo.telefono" name="telefono">
+  </div>
+
+  <div class="campo">
+    <label>Activo</label>
+    <select [(ngModel)]="profesionalNuevo.activo" name="activo">
+      <option [ngValue]="true">Activo</option>
+      <option [ngValue]="false">Inactivo</option>
+    </select>
+  </div>
+
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <button type="button" (click)="cerrar()">Cancelar</button>
+  </div>
+
+</form>

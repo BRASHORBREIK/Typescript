@@ -1,0 +1,45 @@
+<h2>Reservar cita</h2>
+
+<form (ngSubmit)="guardar()">
+
+  <div class="campo">
+    <label>Servicio</label>
+    <select [(ngModel)]="form.servicioId" name="servicioId" (change)="cargarProfesionales()">
+      <option value="0">Seleccione</option>
+      <option *ngFor="let s of servicios" [value]="s.id">
+        {{ s.nombre }}
+      </option>
+    </select>
+  </div>
+
+  <div class="campo">
+    <label>Profesional</label>
+    <select [(ngModel)]="form.profesionalId" name="profesionalId" (change)="cargarHorarios()">
+      <option value="0">Seleccione</option>
+      <option *ngFor="let p of profesionales" [value]="p.id">
+        {{ p.nombre }}
+      </option>
+    </select>
+  </div>
+
+  <div class="campo">
+    <label>Horario</label>
+    <select [(ngModel)]="form.horarioId" name="horarioId">
+      <option value="0">Seleccione</option>
+      <option *ngFor="let h of horarios" [value]="h.id">
+        {{ h.fecha }} - {{ h.hora }}
+      </option>
+    </select>
+  </div>
+
+  <div class="campo">
+    <label>Observación</label>
+    <textarea [(ngModel)]="form.observacion" name="observacion"></textarea>
+  </div>
+
+  <div class="acciones">
+    <button type="submit">Reservar</button>
+    <button type="button" (click)="cerrar()">Cancelar</button>
+  </div>
+
+</form>

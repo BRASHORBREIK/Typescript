@@ -1,0 +1,19 @@
+form {
+  background: #2c2c2c;
+  padding: 20px;
+  border-radius: 15px;
+  width: 320px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(212,175,55,0.3);
+}
+
+.campo {
+  margin-bottom: 15px;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+}

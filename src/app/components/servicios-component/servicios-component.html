@@ -1,0 +1,32 @@
+<h1>Servicios</h1>
+
+<button (click)="abrirModalCrear()">Crear servicio</button>
+
+<div *ngIf="estado$ | async as estado">
+
+  <p *ngIf="estado.loading">Cargando...</p>
+  <p *ngIf="estado.error">{{ estado.error }}</p>
+
+  <div *ngFor="let s of estado.data" class="card">
+    <p><strong>{{ s.nombre }}</strong></p>
+    <p>{{ s.descripcion }}</p>
+    <p>{{ s.precio }}</p>
+
+    <button (click)="abrirModalEditar(s)">Editar</button>
+    <button (click)="eliminar(s)">Eliminar</button>
+  </div>
+
+</div>
+
+<app-servicio-crear
+  *ngIf="modalCrearAbierto"
+  (servicioCreado)="onServicioCreado()"
+  (cancelar)="cerrarModalCrear()">
+</app-servicio-crear>
+
+<app-servicio-editar
+  *ngIf="modalEditarAbierto"
+  [servicio]="servicioSeleccionado"
+  (servicioEditado)="onServicioEditado()"
+  (cancelar)="cerrarModalEditar()">
+</app-servicio-editar>

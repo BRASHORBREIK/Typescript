@@ -1,0 +1,38 @@
+<h1>Horarios</h1>
+
+<button (click)="modalCrear = true">Crear horario</button>
+
+<div *ngIf="estado$ | async as estado">
+
+  <p *ngIf="estado.loading">Cargando...</p>
+
+  <div *ngFor="let h of estado.data" class="card">
+    <p>{{ h.fecha }} - {{ h.hora }}</p>
+    <p>{{ h.disponible ? 'Disponible' : 'Ocupado' }}</p>
+    <p>{{ h.profesional.nombre }}</p>
+
+    <button (click)="seleccionado = h; modalEditar = true">Editar</button>
+    <button (click)="eliminar(h)">Eliminar</button>
+  </div>
+
+</div>
+
+<!-- MODALES -->
+<div *ngIf="modalCrear" class="overlay">
+  <div class="modal">
+    <app-horario-crear
+      (horarioCreado)="recargar()"
+      (cancelar)="modalCrear=false">
+    </app-horario-crear>
+  </div>
+</div>
+
+<div *ngIf="modalEditar" class="overlay">
+  <div class="modal">
+    <app-horario-editar
+      [horario]="seleccionado"
+      (horarioEditado)="recargar()"
+      (cancelar)="modalEditar=false">
+    </app-horario-editar>
+  </div>
+</div>

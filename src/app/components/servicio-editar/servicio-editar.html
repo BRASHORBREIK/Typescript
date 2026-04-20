@@ -1,0 +1,11 @@
+<h2>Editar servicio</h2>
+
+<form (ngSubmit)="guardarCambios()">
+  <input [(ngModel)]="servicioEditando.nombre" name="nombre" />
+  <input [(ngModel)]="servicioEditando.descripcion" name="descripcion" />
+  <input type="number" [(ngModel)]="servicioEditando.duracion" name="duracion" />
+  <input type="number" [(ngModel)]="servicioEditando.precio" name="precio" />
+
+  <button type="submit">Guardar</button>
+  <button type="button" (click)="cerrar()">Cancelar</button>
+</form>

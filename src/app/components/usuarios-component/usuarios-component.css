@@ -1,0 +1,52 @@
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+button {
+  display: block;
+  margin: 10px auto;
+}
+
+.card {
+  background: #2c2c2c;
+  padding: 15px;
+  border-radius: 15px;
+  margin: 10px auto;
+  width: 350px;
+  box-shadow: 0 0 10px rgba(212,175,55,0.2);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+.card p {
+  margin: 5px 0;
+}
+
+.card button {
+  margin-right: 5px;
+}
+
+/* MODAL */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: #1f1f1f;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(212,175,55,0.5);
+}

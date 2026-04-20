@@ -1,0 +1,32 @@
+<h2>Crear usuario</h2>
+
+<form (ngSubmit)="guardarUsuario()">
+  <div class="campo">
+    <label>Nombre</label>
+    <input [(ngModel)]="usuarioNuevo.nombre" name="nombre" type="text" />
+  </div>
+
+  <div class="campo">
+    <label>Correo</label>
+    <input [(ngModel)]="usuarioNuevo.correo" name="correo" type="email" />
+  </div>
+
+  <div class="campo">
+    <label>Contraseña</label>
+    <input [(ngModel)]="usuarioNuevo.contrasena" name="contrasena" type="password" />
+  </div>
+
+  <div class="campo">
+    <label>Rol</label>
+    <select [(ngModel)]="usuarioNuevo.rol" name="rol">
+      <option [ngValue]="undefined">Seleccione</option>
+      <option [ngValue]="'ADMIN'">ADMIN</option>
+      <option [ngValue]="'CLIENTE'">CLIENTE</option>
+    </select>
+  </div>
+
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <button type="button" (click)="cerrar()">Cancelar</button>
+  </div>
+</form>

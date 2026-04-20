@@ -1,0 +1,30 @@
+<h2>Crear horario</h2>
+
+<form (ngSubmit)="guardar()">
+
+  <div class="campo">
+    <label>Fecha</label>
+    <input type="date" [(ngModel)]="form.fecha" name="fecha">
+  </div>
+
+  <div class="campo">
+    <label>Hora</label>
+    <input type="time" [(ngModel)]="form.hora" name="hora">
+  </div>
+
+  <div class="campo">
+    <label>Profesional</label>
+    <select [(ngModel)]="form.profesionalId" name="profesionalId">
+      <option value="0">Seleccione</option>
+      <option *ngFor="let p of profesionales" [value]="p.id">
+        {{ p.nombre }}
+      </option>
+    </select>
+  </div>
+
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <button type="button" (click)="cerrar()">Cancelar</button>
+  </div>
+
+</form>

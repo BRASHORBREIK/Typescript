@@ -1,0 +1,9 @@
+form {
+  background: #2c2c2c;
+  padding: 20px;
+  border-radius: 15px;
+}
+
+input, select {
+  margin-bottom: 10px;
+}

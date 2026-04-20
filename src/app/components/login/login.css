@@ -1,0 +1,37 @@
+.login-container {
+  width: 300px;
+  margin: 100px auto;
+  padding: 20px;
+  background: #1f1f1f;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(212,175,55,0.5);
+}
+
+h2 {
+  text-align: center;
+  color: gold;
+}
+
+.campo {
+  margin-bottom: 15px;
+}
+
+label {
+  color: #ddd;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background: gold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}

@@ -1,0 +1,18 @@
+.home {
+  text-align: center;
+  margin-top: 100px;
+  color: #fff;
+}
+
+h1 {
+  color: gold;
+}
+
+.acciones a {
+  margin: 10px;
+  padding: 10px 20px;
+  background: gold;
+  color: black;
+  border-radius: 10px;
+  text-decoration: none;
+}

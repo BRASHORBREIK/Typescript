@@ -1,0 +1,11 @@
+<h2>Crear servicio</h2>
+
+<form (ngSubmit)="guardarServicio()">
+  <input [(ngModel)]="servicioNuevo.nombre" name="nombre" placeholder="Nombre" />
+  <input [(ngModel)]="servicioNuevo.descripcion" name="descripcion" placeholder="Descripción" />
+  <input type="number" [(ngModel)]="servicioNuevo.duracion" name="duracion" placeholder="Duración" />
+  <input type="number" [(ngModel)]="servicioNuevo.precio" name="precio" placeholder="Precio" />
+
+  <button type="submit">Guardar</button>
+  <button type="button" (click)="cerrar()">Cancelar</button>
+</form>

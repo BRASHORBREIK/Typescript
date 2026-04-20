@@ -1,0 +1,24 @@
+<h1>Mis citas</h1>
+
+<button (click)="modal = true">Reservar cita</button>
+
+<div *ngIf="estado$ | async as estado">
+
+  <p *ngIf="estado.loading">Cargando...</p>
+
+  <div *ngFor="let c of estado.data" class="card">
+    <p><strong>Servicio:</strong> {{ c.servicio.nombre }}</p>
+    <p><strong>Profesional:</strong> {{ c.profesional.nombre }}</p>
+    <p><strong>Fecha:</strong> {{ c.fecha }} - {{ c.hora }}</p>
+  </div>
+
+</div>
+
+<div *ngIf="modal" class="overlay">
+  <div class="modal">
+    <app-cita-crear
+      (citaCreada)="modal=false; recargar()"
+      (cancelar)="modal=false">
+    </app-cita-crear>
+  </div>
+</div>

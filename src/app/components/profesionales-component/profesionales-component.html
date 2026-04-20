@@ -1,0 +1,40 @@
+<h1>Profesionales</h1>
+
+<button (click)="abrirModalCrear()">Crear profesional</button>
+
+<div *ngIf="estado$ | async as estado">
+
+  <p *ngIf="estado.loading">Cargando...</p>
+
+  <div *ngFor="let p of estado.data" class="card">
+    <p><strong>{{ p.nombre }}</strong></p>
+    <p>{{ p.especialidad }}</p>
+    <p>{{ p.correo }}</p>
+    <p>{{ p.telefono }}</p>
+    <p>{{ p.activo ? 'Activo' : 'Inactivo' }}</p>
+
+    <button (click)="abrirModalEditar(p)">Editar</button>
+    <button (click)="eliminar(p)">Eliminar</button>
+  </div>
+
+</div>
+
+<!-- MODALES -->
+<div *ngIf="modalCrearAbierto" class="overlay">
+  <div class="modal">
+    <app-profesional-crear
+      (profesionalCreado)="recargar()"
+      (cancelar)="cerrarModalCrear()">
+    </app-profesional-crear>
+  </div>
+</div>
+
+<div *ngIf="modalEditarAbierto" class="overlay">
+  <div class="modal">
+    <app-profesional-editar
+      [profesional]="profesionalSeleccionado"
+      (profesionalEditado)="recargar()"
+      (cancelar)="cerrarModalEditar()">
+    </app-profesional-editar>
+  </div>
+</div>
